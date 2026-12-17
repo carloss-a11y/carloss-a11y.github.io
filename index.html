@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carlos Santos — Applied AI, Governance &amp; Intelligent Systems Portfolio</title>
+  <meta name="description" content="Applied AI product developer and technical product owner showcasing AURA, Attesta, and SourceWise — spanning governed AI architecture, RegTech compliance, and information verification." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #060a13;
+      --bg-elev: #0b1220;
+      --bg-card: #0f182a;
+      --bg-card-hover: #132038;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.34);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --cyan: #38bdf8;
+      --cyan-dim: rgba(56, 189, 248, 0.12);
+      --emerald: #34d399;
+      --emerald-dim: rgba(52, 211, 153, 0.12);
+      --amber: #fbbf24;
+      --amber-dim: rgba(251, 191, 36, 0.12);
+      --indigo: #818cf8;
+      --indigo-dim: rgba(129, 140, 248, 0.12);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --max-w: 1140px;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 500px at 82% -10%, rgba(56, 189, 248, 0.11), transparent 60%),
+        radial-gradient(700px 420px at 12% 18%, rgba(129, 140, 248, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(6, 10, 19, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--indigo));
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .nav-links a { color: var(--text-muted); font-weight: 500; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-family: var(--sans);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--cyan);
+      color: #04101d;
+    }
+    .btn-primary:hover {
+      background: #7dd3fc;
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+    .btn-ghost {
+      background: rgba(148, 163, 184, 0.08);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover {
+      background: rgba(148, 163, 184, 0.15);
+      border-color: rgba(148, 163, 184, 0.3);
+      text-decoration: none;
+    }
+
+    /* Layout */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    section { padding: 72px 0; }
+    .section-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--display);
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+      line-height: 1.2;
+    }
+    .section-lead {
+      color: var(--text-muted);
+      max-width: 68ch;
+      margin: 0 0 36px;
+      font-size: 1.02rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--cyan-dim);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+    .hero-badge .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(2.3rem, 5vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin: 0 0 20px;
+      max-width: 18ch;
+    }
+    .hero h1 span {
+      background: linear-gradient(95deg, #f8fafc 20%, #38bdf8 65%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.12rem;
+      color: var(--text-soft);
+      max-width: 66ch;
+      margin: 0 0 28px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+    }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .kpi-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .kpi-value {
+      font-family: var(--mono);
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .kpi-label {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    /* Flagship Project Cards */
+    .project-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .project-card:hover {
+      border-color: var(--border-strong);
+    }
+    .project-header {
+      padding: 28px 30px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .project-index {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .project-name {
+      font-family: var(--display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+    }
+    .project-tagline {
+      color: var(--text-soft);
+      font-size: 0.98rem;
+      margin: 0;
+    }
+    .project-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+    }
+    .pill-live { background: var(--emerald-dim); color: var(--emerald); border-color: rgba(52, 211, 153, 0.25); }
+    .pill-active { background: var(--cyan-dim); color: var(--cyan); border-color: rgba(56, 189, 248, 0.25); }
+    .pill-research { background: var(--amber-dim); color: var(--amber); border-color: rgba(251, 191, 36, 0.25); }
+    .pill-date { background: rgba(148, 163, 184, 0.08); color: var(--text-muted); border-color: var(--border); }
+
+    /* Project Metrics Bar */
+    .project-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .metric-cell {
+      background: var(--bg-elev);
+      padding: 14px 20px;
+    }
+    .metric-cell strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .metric-cell span {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Project Body */
+    .project-body {
+      padding: 26px 30px 28px;
+    }
+    .project-summary {
+      color: var(--text-soft);
+      margin: 0 0 22px;
+      font-size: 0.98rem;
+      max-width: 82ch;
+    }
+    .project-cols {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+    .sub-box {
+      background: rgba(6, 10, 19, 0.55);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+    }
+    .sub-box h4 {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--cyan);
+      margin: 0 0 12px;
+    }
+    .sub-box.amber h4 { color: var(--amber); }
+    .sub-box.emerald h4 { color: var(--emerald); }
+    .bullet-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+    .bullet-list li {
+      position: relative;
+      padding-left: 16px;
+    }
+    .bullet-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+    .sub-box.amber .bullet-list li::before { background: var(--amber); }
+    .sub-box.emerald .bullet-list li::before { background: var(--emerald); }
+
+    /* Outcome Pills for Attesta */
+    .outcome-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .outcome-tag {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .outcome-aligned { background: var(--emerald-dim); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.3); }
+    .outcome-review { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.3); }
+    .outcome-unverified { background: rgba(248, 113, 113, 0.12); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.3); }
+
+    .tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 16px;
+    }
+    .tech-chip {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+    }
+    .project-footer {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Additional Commercial Projects */
+    .secondary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .secondary-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+    .secondary-card h3 {
+      font-family: var(--display);
+      font-size: 1.15rem;
+      margin: 0 0 8px;
+    }
+    .secondary-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Role Alignment Filter */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .filter-btn {
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: var(--sans);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { color: var(--text); border-color: rgba(148, 163, 184, 0.35); }
+    .filter-btn.active {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .comp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+    .comp-card.hidden { display: none; }
+    .comp-tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--indigo);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    .comp-card h3 {
+      font-family: var(--display);
+      font-size: 1.08rem;
+      margin: 0 0 8px;
+    }
+    .comp-card p {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+    .comp-proof {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--emerald);
+    }
+
+    /* Experience & Education */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+    }
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .timeline-item {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .timeline-item h3 {
+      font-family: var(--display);
+      font-size: 1.05rem;
+      margin: 0 0 4px;
+    }
+    .timeline-item .org { color: var(--cyan); font-weight: 500; font-size: 0.92rem; }
+    .timeline-item .dates {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .edu-card {
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.08), rgba(129, 140, 248, 0.06));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 24px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .edu-card h3 {
+      font-family: var(--display);
+      font-size: 1.2rem;
+      margin: 0 0 8px;
+    }
+    .edu-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-soft);
+    }
+
+    /* Contact / Footer */
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .contact-box h2 {
+      font-family: var(--display);
+      font-size: 1.6rem;
+      margin: 0 0 8px;
+    }
+    .contact-box p {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 56ch;
+    }
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer {
+      padding: 32px 0 48px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .project-cols, .secondary-grid, .comp-grid, .exp-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 540px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .project-header, .project-body, .contact-box { padding: 20px; }
+      .timeline-item { flex-direction: column; }
+    }
+
+    /* Print / PDF Export */
+    @media print {
+      body { background: #fff; color: #0f172a; }
+      .nav-wrap, .filter-bar, .hero-cta, .contact-actions, .toast { display: none !important; }
+      .project-card, .kpi-card, .sub-box, .comp-card, .timeline-item, .edu-card, .contact-box, .secondary-card {
+        background: #fff !important;
+        border-color: #cbd5e1 !important;
+        color: #0f172a !important;
+        break-inside: avoid;
+      }
+      .kpi-value, .metric-cell strong, h1, h2, h3, h4 { color: #0f172a !important; -webkit-text-fill-color: #0f172a !important; }
+      .section-lead, .project-summary, .bullet-list, .comp-card p, .secondary-card p, .kpi-label { color: #334155 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Primary">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        Carlos Santos
+      </a>
+      <div class="nav-links">
+        <a href="#portfolio">Flagship Portfolio</a>
+        <a href="#competencies">Role Alignment</a>
+        <a href="#experience">Leadership &amp; Study</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost" onclick="window.print()">Print / Save PDF</button>
+        <a href="#contact" class="btn btn-primary">Get in Touch</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">
+          <span class="pulse" aria-hidden="true"></span>
+          Open to Applied AI, AI Governance, Solutions &amp; Automation Roles (UK / Remote)
+        </div>
+        <h1>Building <span>governed, verifiable AI systems</span> from architecture to working software.</h1>
+        <p class="hero-sub">
+          Independent AI Product Developer, Technical Product Owner, and Commercial Manager with 10+ years of operational leadership and postgraduate studies in Data Science &amp; Artificial Intelligence. Creator of <strong>AURA</strong>, <strong>Attesta</strong>, and <strong>SourceWise</strong>.
+        </p>
+
+        <div class="hero-meta">
+          <span>Ipswich, Suffolk, United Kingdom</span>
+          <span>&middot;</span>
+          <span><a href="mailto:C.santos1990@outlook.com">C.santos1990@outlook.com</a></span>
+        </div>
+
+        <div class="hero-cta">
+          <a href="#portfolio" class="btn btn-primary">Explore Flagship Projects</a>
+          <a href="https://www.attesta.uk" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Visit Attesta &nearr;</a>
+          <a href="https://www.sourcewise.uk" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Visit SourceWise &nearr;</a>
+          <button type="button" class="btn btn-ghost" id="copyEmailHero">Copy Email</button>
+        </div>
+
+        <div class="kpi-grid" aria-label="Verified engineering metrics">
+          <div class="kpi-card">
+            <div class="kpi-value">4,140+</div>
+            <div class="kpi-label">Git commits across AURA &amp; Attesta / SourceWise repositories</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">255,600+</div>
+            <div class="kpi-label">Lines of production code, SQL migrations, tests &amp; technical docs</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">86+</div>
+            <div class="kpi-label">PostgreSQL tables engineered across governed AI &amp; RegTech schemas</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">3 Flagship</div>
+            <div class="kpi-label">Independent AI platforms: Governed OS, RegTech &amp; Verification</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Portfolio -->
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-eyebrow">01 / Flagship AI &amp; Technology Portfolio</div>
+        <h2 class="section-title">Three systems built around one principle: trustworthy, auditable AI.</h2>
+        <p class="section-lead">
+          Each platform pairs practical AI workflows with explicit governance, verification boundaries, and honest reporting of what is implemented versus planned.
+        </p>
+
+        <div class="project-stack">
+
+          <!-- PROJECT 1: AURA -->
+          <article class="project-card" id="aura">
+            <div class="project-header">
+              <div>
+                <div class="project-index">Flagship 01 &middot; Sovereign Labs</div>
+                <h3 class="project-name">AURA — Personal Intelligence &amp; Digital Guardian Ecosystem</h3>
+                <p class="project-tagline">Governed AI operating system combining personal intelligence, cryptographic action verification, privacy controls, and native Android capabilities.</p>
+              </div>
+              <div class="project-badges">
+                <span class="pill pill-active">Active Engineering &amp; Validation</span>
+                <span class="pill pill-date">Feb 2026 – Present</span>
+              </div>
+            </div>
+
+            <div class="project-metrics">
+              <div class="metric-cell"><strong>2,678</strong><span>Git Commits</span></div>
+              <div class="metric-cell"><strong>213,000+</strong><span>Repository Lines</span></div>
+              <div class="metric-cell"><strong>65 Tables / 39</strong><span>PostgreSQL Migrations</span></div>
+              <div class="metric-cell"><strong>199</strong><span>Automated Test Files</span></div>
+              <div class="metric-cell"><strong>57</strong><span>Native Android Java Classes</span></div>
+            </div>
+
+            <div class="project-body">
+              <p class="project-summary">
+                AURA is a multi-layer, governed AI platform engineered so language models propose structured actions rather than executing silently. Every high-impact action passes through deterministic server-side policy evaluation, human-in-the-loop confirmation, cryptographic action-origin proofs, and database-enforced AI expenditure limits.
+              </p>
+
+              <div class="project-cols">
+                <div class="sub-box">
+                  <h4>Implemented Architecture &amp; Engineering Achievements</h4>
+                  <ul class="bullet-list">
+                    <li>Directed a multi-layer AI architecture separating identity, governed memory, orchestration, policy evaluation, and execution proxies with static ESLint import boundaries.</li>
+                    <li>Implemented HMAC-SHA256 proposal proofs and atomic PostgreSQL receipts preventing stale approvals, TOCTOU races, and duplicate side effects across timers, lists, reminders, and memory.</li>
+                    <li>Established AES-256-GCM credential encryption, pre-transmission privacy redaction, and PostgreSQL-backed paid AI admission leases across 14 classified AI purposes.</li>
+                    <li>Oversaw real integrations (OpenAI, Google OAuth/Calendar/Gmail/Routing, Open-Meteo, Hue, Roku, Spotify, WebSockets) and 57 native Android Java classes including hardware Key Attestation.</li>
+                    <li>Built a five-stage engineering standard (Requirements &rarr; Plan &rarr; Implementation &rarr; Independent Audit &rarr; Formal Validation).</li>
+                  </ul>
+                </div>
+
+                <div class="sub-box amber">
+                  <h4>Strategic Research &amp; Future Roadmap (Planning Stage)</h4>
+                  <ul class="bullet-list">
+                    <li><strong>Guardian Dome:</strong> Proposed independent cybersecurity architecture to monitor and protect authorised digital systems and AI agents, including AURA itself.</li>
+                    <li><strong>NeuralGuard:</strong> Defensive intelligence concept designed to learn from emerging threats and security incidents.</li>
+                    <li><strong>Post-Quantum Readiness:</strong> Cryptographic agility strategy evaluating Falcon / FN-DSA signatures for future migration.</li>
+                    <li><strong>AI Communication Intelligence &amp; Adversarial Testing:</strong> Research into human-to-AI / AI-to-AI interoperability and controlled red-team testing.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="tech-row" aria-label="AURA technologies">
+                <span class="tech-chip">OpenAI APIs</span>
+                <span class="tech-chip">TypeScript</span>
+                <span class="tech-chip">React 19</span>
+                <span class="tech-chip">Node.js / Express 5</span>
+                <span class="tech-chip">PostgreSQL / Drizzle</span>
+                <span class="tech-chip">Java / Android</span>
+                <span class="tech-chip">Capacitor 8</span>
+                <span class="tech-chip">WebSockets</span>
+                <span class="tech-chip">OAuth 2.0</span>
+                <span class="tech-chip">HMAC-SHA256</span>
+                <span class="tech-chip">AES-256-GCM</span>
+                <span class="tech-chip">Android Key Attestation</span>
+              </div>
+
+              <div class="project-footer">
+                <span><strong>Maturity note:</strong> Core platform under active engineering and validation; cybersecurity and post-quantum initiatives remain at strategic planning stage.</span>
+                <span>Live technical walkthrough available on request</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: ATTESTA -->
+          <article class="project-card" id="attesta">
+            <div class="project-header">
+              <div>
+                <div class="project-index">Flagship 02 &middot; Regulatory Technology (RegTech)</div>
+                <h3 class="project-name">Attesta — AI-Powered Environmental Claims &amp; Compliance Platform</h3>
+                <p class="project-tagline">Helps marketing, sustainability, and compliance teams detect greenwashing risk against UK regulatory frameworks before publication.</p>
+              </div>
+              <div class="project-badges">
+                <span class="pill pill-live">Early-Stage Commercial Product</span>
+                <span class="pill pill-date">Jan – Feb 2026</span>
+                <a href="https://www.attesta.uk" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:6px 14px; font-size:0.8rem;">www.attesta.uk &nearr;</a>
+              </div>
+            </div>
+
+            <div class="project-metrics">
+              <div class="metric-cell"><strong>1,462</strong><span>Git Commits (Shared Repo)</span></div>
+              <div class="metric-cell"><strong>42,600+</strong><span>Lines of Code</span></div>
+              <div class="metric-cell"><strong>173</strong><span>Source Files</span></div>
+              <div class="metric-cell"><strong>21</strong><span>PostgreSQL Tables</span></div>
+              <div class="metric-cell"><strong>4 Regulators</strong><span>CMA &middot; ASA &middot; FCA &middot; DEFRA</span></div>
+            </div>
+
+            <div class="project-body">
+              <p class="project-summary">
+                Identified a clear commercial gap in environmental compliance and translated UK greenwashing guidance into an end-to-end AI assessment, regulatory monitoring, blockchain-auditable, and subscription-ready SaaS platform — adapting foundational verification technology originally developed for SourceWise.
+              </p>
+
+              <div class="project-cols">
+                <div class="sub-box">
+                  <h4>Key Engineering &amp; Product Achievements</h4>
+                  <div class="outcome-row" aria-label="Attesta assessment outcomes">
+                    <span class="outcome-tag outcome-aligned">Aligned</span>
+                    <span class="outcome-tag outcome-review">Review Required</span>
+                    <span class="outcome-tag outcome-unverified">Cannot Verify</span>
+                  </div>
+                  <ul class="bullet-list">
+                    <li>Designed a structured GPT-4o and GPT-4o-mini assessment framework evaluating consumer interpretation, implied environmental claims, lifecycle scope, and evidence gaps.</li>
+                    <li>Encoded UK regulatory guidance frameworks from the <strong>CMA</strong>, <strong>ASA</strong>, <strong>FCA</strong>, and <strong>DEFRA</strong> directly into assessment workflows.</li>
+                    <li>Built a <strong>Regulatory Radar</strong> workflow monitoring legislative developments, evaluating relevance to stored claims, and triggering customer notifications.</li>
+                    <li>Oversaw end-to-end <strong>Stripe</strong> subscription billing, usage limits, membership management, and OpenID Connect authentication.</li>
+                  </ul>
+                </div>
+
+                <div class="sub-box emerald">
+                  <h4>Auditability &amp; Responsible AI Boundaries</h4>
+                  <ul class="bullet-list">
+                    <li><strong>Blockchain-backed audit records:</strong> Integrated Hedera Consensus Service to anchor transaction-referenced assessment logs with cryptographically hashed claim references.</li>
+                    <li><strong>Explicit decision boundaries:</strong> Clearly distinguishes automated regulatory guidance from legal advice, environmental certification, or factual verification.</li>
+                    <li><strong>Commercial reuse:</strong> Demonstrated platform leverage by evolving SourceWise's verification core into a vertical RegTech SaaS product.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="tech-row" aria-label="Attesta technologies">
+                <span class="tech-chip">OpenAI GPT-4o / 4o-mini</span>
+                <span class="tech-chip">TypeScript</span>
+                <span class="tech-chip">React</span>
+                <span class="tech-chip">Node.js / Express</span>
+                <span class="tech-chip">PostgreSQL / Neon</span>
+                <span class="tech-chip">Drizzle ORM</span>
+                <span class="tech-chip">Hedera Consensus Service</span>
+                <span class="tech-chip">Stripe</span>
+                <span class="tech-chip">Resend</span>
+                <span class="tech-chip">OpenID Connect</span>
+              </div>
+
+              <div class="project-footer">
+                <span><strong>Maturity note:</strong> Working early-stage commercial product; independent validation and commercial adoption evidence remain outstanding.</span>
+                <a href="https://www.attesta.uk" target="_blank" rel="noopener noreferrer">Open www.attesta.uk &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3: SOURCEWISE -->
+          <article class="project-card" id="sourcewise">
+            <div class="project-header">
+              <div>
+                <div class="project-index">Flagship 03 &middot; Responsible AI &amp; Verification</div>
+                <h3 class="project-name">SourceWise — Responsible AI &amp; Information Verification</h3>
+                <p class="project-tagline">Academic research and verification platform built on a strict principle: AI must acknowledge uncertainty rather than fabricate unsupported answers.</p>
+              </div>
+              <div class="project-badges">
+                <span class="pill pill-live">Working AI Product</span>
+                <span class="pill pill-date">Nov 2025 – Jan 2026</span>
+                <a href="https://www.sourcewise.uk" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:6px 14px; font-size:0.8rem;">www.sourcewise.uk &nearr;</a>
+              </div>
+            </div>
+
+            <div class="project-metrics">
+              <div class="metric-cell"><strong>14</strong><span>Information Categories</span></div>
+              <div class="metric-cell"><strong>~57</strong><span>Approved Source Domains</span></div>
+              <div class="metric-cell"><strong>114</strong><span>Source Allowlist Entries</span></div>
+              <div class="metric-cell"><strong>18 / 18</strong><span>Boundary Tests Passed</span></div>
+            </div>
+
+            <div class="project-body">
+              <p class="project-summary">
+                Used by college and university students to conduct academic research and assess information reliability. SourceWise pairs live web search with strict allowlist filtering, freshness checks, and confidence classifications to mitigate LLM hallucination risk.
+              </p>
+
+              <div class="project-cols">
+                <div class="sub-box">
+                  <h4>Key Engineering &amp; AI Verification Achievements</h4>
+                  <ul class="bullet-list">
+                    <li>Architected an AI research pipeline combining live web search, authoritative-source allowlist filtering (114 entries across ~57 domains), and Zod-validated response contracts.</li>
+                    <li>Implemented confidence classifications, source-freshness validation, and uncertainty escalation mechanisms to counter hallucinations.</li>
+                    <li>Delivered multimodal capabilities: document analysis, transcript review, image processing, and Whisper voice interaction.</li>
+                    <li>Integrated Hedera Consensus Service for tamper-evident auditability alongside privacy controls, configurable data retention, Stripe billing, PWA support, and Android distribution assets.</li>
+                  </ul>
+                </div>
+
+                <div class="sub-box emerald">
+                  <h4>Impact &amp; Technical Lineage</h4>
+                  <ul class="bullet-list">
+                    <li><strong>Education impact:</strong> Practical academic research assistant helping students cross-check claims against vetted authoritative domains.</li>
+                    <li><strong>Verified boundaries:</strong> Passed 18/18 historical boundary-detection tests verifying honest refusal and uncertainty handling.</li>
+                    <li><strong>Reusable foundation:</strong> Core verification and audit architecture directly accelerated the build of Attesta's RegTech platform.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="tech-row" aria-label="SourceWise technologies">
+                <span class="tech-chip">OpenAI GPT-4o</span>
+                <span class="tech-chip">Whisper STT</span>
+                <span class="tech-chip">TypeScript</span>
+                <span class="tech-chip">React / Vite</span>
+                <span class="tech-chip">Node.js / Express</span>
+                <span class="tech-chip">PostgreSQL</span>
+                <span class="tech-chip">Zod</span>
+                <span class="tech-chip">Hedera Consensus Service</span>
+                <span class="tech-chip">Stripe</span>
+              </div>
+
+              <div class="project-footer">
+                <span><strong>Maturity note:</strong> Working AI product whose underlying verification architecture was subsequently adapted into Attesta.</span>
+                <a href="https://www.sourcewise.uk" target="_blank" rel="noopener noreferrer">Open www.sourcewise.uk &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Additional Commercial Projects -->
+        <div class="secondary-grid" aria-label="Additional commercial technology projects">
+          <div class="secondary-card">
+            <div class="section-eyebrow" style="margin-bottom:6px;">Additional Commercial Project</div>
+            <h3>Sterling CRM</h3>
+            <p>Designed and directed development of an integrated commercial CRM incorporating AI-assisted workflows, business process automation, AML compliance processes, and external system integrations.</p>
+          </div>
+          <div class="secondary-card">
+            <div class="section-eyebrow" style="margin-bottom:6px;">Additional Commercial Project</div>
+            <h3>My Sterling Customer Portal</h3>
+            <p>Developed an integrated customer-facing self-service portal connecting digital customer workflows directly with the underlying commercial CRM infrastructure.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Role Alignment / Competency Filter -->
+    <section id="competencies" style="border-top: 1px solid var(--border);">
+      <div class="container">
+        <div class="section-eyebrow">02 / Competency &amp; Role Alignment</div>
+        <h2 class="section-title">How this work maps to AI roles.</h2>
+        <p class="section-lead">
+          Filter by hiring track to inspect the concrete architectural, operational, and governance evidence across AURA, Attesta, and SourceWise.
+        </p>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter competencies by role focus">
+          <button type="button" class="filter-btn active" data-filter="all">All Tracks</button>
+          <button type="button" class="filter-btn" data-filter="governance">Responsible AI &amp; Governance</button>
+          <button type="button" class="filter-btn" data-filter="solutions">AI Solutions &amp; Architecture</button>
+          <button type="button" class="filter-btn" data-filter="automation">AI Automation &amp; AIOps</button>
+          <button type="button" class="filter-btn" data-filter="product">AI Product &amp; Transformation</button>
+        </div>
+
+        <div class="comp-grid" id="compGrid">
+          <div class="comp-card" data-track="governance">
+            <div class="comp-tag">Responsible AI &amp; Governance</div>
+            <h3>Deterministic Policy Engines &amp; Human-in-the-Loop Controls</h3>
+            <p>Separates model proposals from execution authority using pure-function governance rules, explicit confirmation flows, privacy redaction, and clear non-advisory boundaries.</p>
+            <div class="comp-proof">Evidence: AURA governance engine &middot; Attesta CMA/ASA/FCA/DEFRA rules &middot; SourceWise 18/18 boundary tests</div>
+          </div>
+
+          <div class="comp-card" data-track="governance">
+            <div class="comp-tag">Security &amp; Auditability</div>
+            <h3>Cryptographic Verification &amp; Tamper-Evident Receipts</h3>
+            <p>Applies HMAC-SHA256 action-origin proofs, AES-256-GCM credential vaults, Android Hardware Key Attestation, and Hedera Consensus Service audit trails.</p>
+            <div class="comp-proof">Evidence: AURA migration 039 &amp; X.509 attestation &middot; Attesta &amp; SourceWise Hedera audit records</div>
+          </div>
+
+          <div class="comp-card" data-track="solutions">
+            <div class="comp-tag">AI Solutions &amp; Architecture</div>
+            <h3>Full-Stack Multi-Surface System Design</h3>
+            <p>Designs end-to-end TypeScript/React/Node/PostgreSQL systems with strict schema contracts, real third-party API integrations, WebSockets, and native Android modules.</p>
+            <div class="comp-proof">Evidence: 255K+ lines across 3 platforms &middot; 86+ DB tables &middot; 57 Android Java classes</div>
+          </div>
+
+          <div class="comp-card" data-track="automation">
+            <div class="comp-tag">AI Automation &amp; AIOps</div>
+            <h3>Spend Governance, Concurrency &amp; Idempotent Workflows</h3>
+            <p>Prevents runaway LLM costs and duplicate actions via PostgreSQL rate/concurrency admission leases, idempotent operation ledgers, Regulatory Radar alerts, and Stripe automation.</p>
+            <div class="comp-proof">Evidence: AURA 14-purpose paid-admission gate &middot; Attesta Regulatory Radar &amp; Stripe billing</div>
+          </div>
+
+          <div class="comp-card" data-track="product">
+            <div class="comp-tag">AI Product &amp; Digital Transformation</div>
+            <h3>Commercial Translation &amp; Structured Delivery</h3>
+            <p>Combines 10+ years of retail/commercial management with technical product ownership, five-stage engineering governance, and honest maturity reporting.</p>
+            <div class="comp-proof">Evidence: 219 AURA engineering/audit docs &middot; SourceWise &rarr; Attesta platform reuse &middot; Sterling CRM</div>
+          </div>
+
+          <div class="comp-card" data-track="solutions">
+            <div class="comp-tag">Quality &amp; Verification</div>
+            <h3>Independent Technical Investigation &amp; Regression Gates</h3>
+            <p>Directs root-cause investigations into distributed concurrency, privacy boundaries, and AI reliability backed by automated test suites and protected-experience locks.</p>
+            <div class="comp-proof">Evidence: 199 AURA test files &middot; 18/18 SourceWise boundary tests &middot; Step 4 independent reviews</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership & Education -->
+    <section id="experience" style="border-top: 1px solid var(--border);">
+      <div class="container">
+        <div class="section-eyebrow">03 / Commercial Leadership &amp; Academic Foundation</div>
+        <h2 class="section-title">Operational management meets applied AI engineering.</h2>
+        <p class="section-lead">
+          Over a decade leading teams, compliance, and operational change in commercial environments — paired with formal postgraduate study in Data Science and AI.
+        </p>
+
+        <div class="exp-grid">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div>
+                <h3>Department Manager</h3>
+                <div class="org">Primark</div>
+                <p style="margin:6px 0 0; font-size:0.88rem; color:var(--text-muted);">Team leadership, recruitment, training, operational planning, performance management, compliance, and process improvement.</p>
+              </div>
+              <div class="dates">Jun 2018 – Present</div>
+            </div>
+
+            <div class="timeline-item">
+              <div>
+                <h3>Store Manager</h3>
+                <div class="org">Holland &amp; Barrett</div>
+                <p style="margin:6px 0 0; font-size:0.88rem; color:var(--text-muted);">Full store commercial leadership, compliance standards, business analysis, and operational delivery.</p>
+              </div>
+              <div class="dates">Mar 2016 – Jun 2018</div>
+            </div>
+
+            <div class="timeline-item">
+              <div>
+                <h3>Team Manager</h3>
+                <div class="org">Tesco</div>
+                <p style="margin:6px 0 0; font-size:0.88rem; color:var(--text-muted);">Frontline operational leadership, team coordination, and service performance management.</p>
+              </div>
+              <div class="dates">2015 – Mar 2016</div>
+            </div>
+          </div>
+
+          <div class="edu-card">
+            <div>
+              <div class="section-eyebrow" style="margin-bottom:8px;">Postgraduate Education</div>
+              <h3>Data Science &amp; Artificial Intelligence</h3>
+              <p>Postgraduate studies (part-time, in progress), complementing hands-on engineering across LLM orchestration, regulatory AI, cryptographic verification, and distributed systems.</p>
+            </div>
+            <div style="padding-top:14px; border-top:1px solid var(--border); font-size:0.84rem; color:var(--text-muted);">
+              <strong style="color:var(--text); display:block; margin-bottom:4px;">Technical Demonstrations</strong>
+              Selected non-confidential technical documentation, architecture audits, and live project demonstrations are available on request subject to access requirements.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" style="padding-top: 24px;">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <div class="section-eyebrow" style="margin-bottom:6px;">04 / Contact &amp; Walkthroughs</div>
+            <h2>Interested in a technical walkthrough or role discussion?</h2>
+            <p>Based in Ipswich, Suffolk, UK. Available for Applied AI, AI Consultant, AI Automation, AI Operations, AI Product, AI Solutions, and Responsible AI / Governance roles.</p>
+          </div>
+          <div class="contact-actions">
+            <a href="mailto:C.santos1990@outlook.com" class="btn btn-primary">Email Carlos</a>
+            <button type="button" class="btn btn-ghost" id="copyEmailFooter">Copy C.santos1990@outlook.com</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Carlos Santos &middot; Applied AI &amp; Intelligent Systems Portfolio</span>
+      <span>
+        <a href="https://www.attesta.uk" target="_blank" rel="noopener noreferrer">Attesta</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://www.sourcewise.uk" target="_blank" rel="noopener noreferrer">SourceWise</a>
+        &nbsp;&middot;&nbsp;
+        <a href="#aura">AURA (Sovereign Labs)</a>
+      </span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Email copied to clipboard</div>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.comp-card');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          cards.forEach((card) => {
+            const match = filter === 'all' || card.getAttribute('data-track') === filter;
+            card.classList.toggle('hidden', !match);
+          });
+        });
+      });
+
+      const toast = document.getElementById('toast');
+      let timer;
+      function copyEmail() {
+        const email = 'C.santos1990@outlook.com';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).catch(() => {});
+        }
+        toast.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+      document.getElementById('copyEmailHero')?.addEventListener('click', copyEmail);
+      document.getElementById('copyEmailFooter')?.addEventListener('click', copyEmail);
+    })();
+  </script>
+</body>
+</html>
